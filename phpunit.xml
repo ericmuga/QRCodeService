@@ -18,14 +18,48 @@
         </include>
     </coverage>
     <php>
-        <env name="APP_ENV" value="testing"/>
-        <env name="BCRYPT_ROUNDS" value="4"/>
-        <env name="CACHE_DRIVER" value="array"/>
-        <!-- <env name="DB_CONNECTION" value="sqlite"/> -->
-        <!-- <env name="DB_DATABASE" value=":memory:"/> -->
-        <env name="MAIL_MAILER" value="array"/>
-        <env name="QUEUE_CONNECTION" value="sync"/>
-        <env name="SESSION_DRIVER" value="array"/>
-        <env name="TELESCOPE_ENABLED" value="false"/>
+        <server name="APP_ENV" value="testing" force="true"/>
+        <server name="BCRYPT_ROUNDS" value="4"/>
+        <server name="CACHE_DRIVER" value="array"/>
+        <server name="MAIL_MAILER" value="array"/>
+        <server name="QUEUE_CONNECTION" value="sync"/>
+        <server name="SESSION_DRIVER" value="array"/>
+        <server name="TELESCOPE_ENABLED" value="false"/>
+        <server name="LOG_CHANNEL" value="null" force="true"/>
+
+        <!-- every connection, Business Central's included, is the local test database (tests/TestCase.php checks) -->
+        <server name="DB_CONNECTION" value="sqlsrv" force="true"/>
+        <server name="DB_HOST" value="127.0.0.1" force="true"/>
+        <server name="DB_DATABASE" value="qrcodeservice-test" force="true"/>
+        <server name="DB_CONNECTION_SALES" value="sqlsrv" force="true"/>
+        <server name="DB_HOST_SALES" value="127.0.0.1" force="true"/>
+        <server name="DB_DATABASE_SALES" value="qrcodeservice-test" force="true"/>
+        <server name="DB_CONNECTION_BC240" value="sqlsrv" force="true"/>
+        <server name="DB_HOST_BC240" value="127.0.0.1" force="true"/>
+        <server name="DB_DATABASE_BC240" value="qrcodeservice-test" force="true"/>
+        <server name="DB_CONNECTION_ORDERS" value="sqlsrv" force="true"/>
+        <server name="DB_HOST_ORDERS" value="127.0.0.1" force="true"/>
+        <server name="DB_DATABASE_ORDERS" value="qrcodeservice-test" force="true"/>
+        <server name="DB_CONNECTION_PICKPACK" value="sqlsrv" force="true"/>
+        <server name="DB_HOST_PICKPACK" value="127.0.0.1" force="true"/>
+        <server name="DB_DATABASE_PICKPACK" value="qrcodeservice-test" force="true"/>
+
+        <!-- outside services: blank here, pointed at tests/Support/fake-services.php by the tests -->
+        <server name="PORTAL_ORDERS_URL" value="" force="true"/>
+        <server name="UPDATE_ORDERS_STATUS_URL" value="" force="true"/>
+        <server name="SAVE_VENDORS_LIST_API" value="" force="true"/>
+        <server name="FETCH_SAVE_DOCWYN_API" value="" force="true"/>
+        <server name="DOCWYN_API_KEY" value="" force="true"/>
+        <server name="FETCH_SHOP_INVOICES_API" value="" force="true"/>
+        <server name="FETCH_FEEDMILL_INVOICES_API" value="" force="true"/>
+        <server name="FETCH_SHOP_INVOICES_API_CUSTOM" value="" force="true"/>
+        <server name="FETCH_INVOICES_SIGNATURE_API" value="" force="true"/>
+        <server name="FETCH_SPECIFIC_INVOICES_SIGNATURE_API" value="" force="true"/>
+        <server name="UPDATE_IMPORTED_INVOICES" value="" force="true"/>
+        <server name="SAVE_SHIPMENTS" value="" force="true"/>
+        <server name="SAVE_SHIPMENTS_LINES" value="" force="true"/>
+        <server name="INSERT_PORTAL_CUSTOMERS_API" value="" force="true"/>
+        <server name="INSERT_PORTAL_SHIPPING_ADDRESSES_API" value="" force="true"/>
+        <server name="FETCH_MPESA_TRANSACTIONS_API" value="" force="true"/>
     </php>
 </phpunit>
