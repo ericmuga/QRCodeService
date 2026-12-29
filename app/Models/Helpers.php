@@ -26,7 +26,7 @@ class Helpers
         ));
 
         $response = curl_exec($curl);
-        curl_close($curl);
+        // no curl_close(): it has done nothing since PHP 8.0 and is deprecated since 8.5
         return $response;
     }
 }

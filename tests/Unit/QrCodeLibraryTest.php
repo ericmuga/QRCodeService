@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use App\Support\Facades\QrCode;
 use Tests\TestCase;
 
 /**

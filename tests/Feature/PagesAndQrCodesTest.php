@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
-use SimpleSoftwareIO\QrCode\Generator;
+use App\Support\Facades\QrCode;
+use App\Support\QrCode as Generator;
 use Tests\TestCase;
 
 /** The plain pages, the log viewer and the two QR code routes. */

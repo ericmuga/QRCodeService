@@ -32,8 +32,7 @@ class ApiServiceController extends Controller
             // Handle or log the error appropriately
         }
 
-        // Close cURL session
-        curl_close($ch);
+        // no curl_close(): it has done nothing since PHP 8.0 and is deprecated since 8.5
 
         $action = false;
 

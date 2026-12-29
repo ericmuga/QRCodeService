@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\ApiServiceController;
 use Illuminate\Support\Facades\Route;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use App\Support\Facades\QrCode;
 use Illuminate\Http\Request;
 
 /*
