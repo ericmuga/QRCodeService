@@ -55,10 +55,10 @@ class PagesAndQrCodesTest extends TestCase
             ->with('https://itax.kra.go.ke/KRA-Portal/invoiceChk.htm?actionCode=loadPage&invoiceNo=0050412345678', public_path('0050412345678.png'))
             ->andReturn(null);
 
-        $this->get('/api/generate/0050412345678.')
-            ->assertOk()
-            ->assertSee('Success')
-            ->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
+        $response = $this->get('/api/generate/0050412345678.')->assertOk()->assertSee('Success');
+
+        // charset names are not case-sensitive: Laravel 9 sent UTF-8, Laravel 11 and later send utf-8
+        $this->assertSame('text/plain; charset=utf-8', strtolower($response->headers->get('Content-Type')));
     }
 
     public function test_web_generate_writes_the_text_as_a_png_named_from_the_request()
